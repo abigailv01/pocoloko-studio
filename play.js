@@ -18,7 +18,7 @@ function titleColor(paper,ink,accent){
 function animateArtist(section){
  const room=section.querySelector('.room')
  const reduce=matchMedia('(prefers-reduced-motion:reduce)')
- const paths=['assets/typing0.webp','assets/typing1.webp','assets/typing2.webp','assets/typing3.webp','assets/typing4.webp','assets/typing5.webp','assets/typing6.webp']
+ const paths=['assets/pose10.webp','assets/pose11.webp','assets/pose12.webp','assets/pose13.webp','assets/pose12.webp','assets/pose11.webp','assets/pose10.webp']
  const frames=paths.map(path=>{
    const frame=new Image()
    frame.className='typing'
@@ -53,6 +53,7 @@ function animateArtist(section){
 }
 function setupMusic(section,t){
  const button=section.querySelector('#lofi')
+ const flower=section.querySelector('.tulip')
  const master=document.getElementById('audio')
  const song=new Audio()
  song.loop=true
@@ -62,7 +63,7 @@ function setupMusic(section,t){
  let enabled=true,visible=false,started=false
  const update=()=>{
    const playing=!song.paused
-   button.ariaPressed=String(playing)
+   flower.ariaPressed=button.ariaPressed=String(playing)
    button.setAttribute('aria-label',playing?t('Pause lo-fi','Pausar lofi'):t('Play lo-fi','Escuchar lofi'))
    button.querySelector('span').textContent=playing?'Ⅱ':'▶'
  }
@@ -75,20 +76,12 @@ function setupMusic(section,t){
  }
  song.onplay=song.onpause=update
  update()
- button.onclick=()=>{
+ flower.onclick=button.onclick=()=>{
    enabled=song.paused
    started=true
    if(enabled&&master.ariaPressed!=='true')master.click()
    sync()
  }
- function activate(e){
-   if(button.contains(e.target)||e.target===master)return
-   started=true
-   sync()
- }
- document.addEventListener('click',activate)
- section.addEventListener('input',activate)
- section.querySelector('canvas').addEventListener('pointerdown',activate)
  document.addEventListener('visibilitychange',sync)
  new MutationObserver(sync).observe(master,{attributes:true,attributeFilter:['aria-pressed']})
  new IntersectionObserver(([entry])=>{
@@ -114,7 +107,8 @@ export function setupPlay(section){
  <h2>${t('Make a poster. <em>Keep it.</em>','Crea un afiche. <em>Es tuyo.</em>')}</h2>
  <div class="desk">
  <div class="monitor"><div class="room"><img loading="lazy" src="assets/room.webp" alt="${t('Miniature design studio','Estudio de diseño en miniatura')}">
- <canvas id="poster" width="1600" height="1200" tabindex="0" aria-label="${t('Move the artwork with arrow keys','Mueve la figura con las flechas')}"></canvas><div class="crtStatus" hidden role="status"><div><b>${t('Downloading…','Descargando…')}</b><i></i></div></div></div>
+ <button class="tulip" aria-label="${t('Lo-fi tulip speaker','Parlante tulipán · Lo-fi')}"></button>
+ <canvas id="poster"  width="1600" height="1200" tabindex="0" aria-label="${t('Move the artwork with arrow keys','Mueve la figura con las flechas')}"></canvas><div class="crtStatus" hidden role="status"><div><b>${t('Downloading…','Descargando…')}</b><i></i></div></div></div>
  <div class="screenTip"><button id="lofi" type="button"><span>▶</span> Lo-fi <i aria-hidden="true"></i></button><span>${t('Drag the shape on the screen.','Arrastra la figura en la pantalla.')}</span><button id="zoom">${t('Zoom in','Ampliar')} ⤢</button></div></div>
  <div class="console">
  <label>${t('Title','Título')}<input maxlength="32" id="copy" value="${t('After the sun','Tras el sol')}"></label>

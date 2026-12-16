@@ -93,7 +93,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px dashed cur
 .hint>div{display:flex;flex:none}
 .hint button{min-height:44px}
 @media(max-width:500px){.hint{font-size:14px}.hint button{font-size:26px;min-width:40px}}
-.room .typing{position:absolute;left:13%;top:10%;width:52%;height:82%;pointer-events:none}
+.room .typing{position:absolute;left:13%;top:10%;width:52%;height:86%;pointer-events:none}
 .room .typing[hidden],.zoomed .typing{display:none}
 .paletteBox small{display:block;font-size:14px;line-height:1.35;margin-top:9px}
 #variant{margin-left:auto;font:14px Plex;white-space:nowrap}
@@ -227,3 +227,5 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:2px dashed cur
 .crtStatus i{display:block;height:8cqw;border:1cqw inset #fff7de;background:#43251d;margin-top:3cqw}
 .crtStatus i:before{content:"";display:block;height:100%;background:repeating-linear-gradient(90deg,#e9f056 0 5cqw,#43251d 5cqw 6cqw)}
 @media(prefers-reduced-motion:no-preference){.crtStatus i:before{animation:saveFile 1.3s steps(12) both}@keyframes saveFile{from{width:0}to{width:100%}}}
+
+.room .tulip{position:absolute;left:81.5%;top:49%;width:16.5%;height:37%;z-index:4;background:none;border:0;border-radius:40%;cursor:pointer}.zoomed .tulip{display:none}

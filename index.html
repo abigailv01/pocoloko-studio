@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if(location.protocol==='http:'&&['pocolokostudio.com','www.pocolokostudio.com'].includes(location.hostname))location.replace('https://pocolokostudio.com'+location.pathname+location.search+location.hash)</script>
 <title>Working on it · Pocoloko Studio</title>
 <meta name="description" content="Pocoloko Studio is putting the finishing touches on a new portfolio.">
 <link rel="icon" href="assets/logo.svg">
@@ -12,7 +13,7 @@
 @font-face{font-family:Note;src:url(assets/hand.ttf)}
 *{box-sizing:border-box}
 body{--ink:#43251d;--paper:#f9f3e8;--accent:#f7502c;margin:0;color:var(--ink);background:var(--paper);font:500 16px Studio,sans-serif}
-@media(prefers-color-scheme:dark){body{--paper:#351e28;--ink:#f9f3e8;--accent:#e9f056}.brand{background:#f9f3e8;border-radius:45%;padding:5px}}
+:root{color-scheme:only light}
 header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:3.6vw;right:3.6vw;top:4svh;z-index:2;pointer-events:none}
 header>*,footer>*{pointer-events:auto}
 .brand{width:clamp(80px,7vw,126px);transform:rotate(-6deg)}
@@ -27,11 +28,17 @@ em svg{position:absolute;width:107%;left:0;bottom:-.092em;color:var(--accent);he
 p{margin:3.4svh 0 4.5svh;font-size:clamp(16px,1.42vw,28px);letter-spacing:-.03em}
 figure{width:min(66vw,104svh);aspect-ratio:1.6;position:relative;margin:0;border-radius:35% 35% 0 0/45% 45% 0 0;overflow:hidden;background:#edae8d}
 figure img{display:block;width:100%}
-#artist{position:absolute;left:13%;top:10%;width:52%;height:82%}
+#artist{position:absolute;left:13%;top:10%;width:52%;height:86%}
 #screen{position:absolute;left:50.05%;top:25.3%;width:34.45%;height:41.35%;border-radius:2%;overflow:hidden;display:block}
 #screen svg{display:block;width:100%;height:100%}
 #screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#351e2810 0 1px,transparent 1px 3px);box-shadow:inset 0 0 12px #351e2847;pointer-events:none}
-#music svg{width:24px;height:26px}
+#screen{clip-path:polygon(0 0,100% 0,100% 67%,98% 70%,96.5% 76%,97% 84%,100% 98%,100% 100%,0 100%)}
+#music{position:absolute;left:81.5%;top:49%;width:16.5%;height:37%;padding:0;border-radius:35%;text-decoration:none}
+#music span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:4px;border-radius:24px;padding:5px 9px;font:600 clamp(12px,1.1vw,18px) Studio;background:#f9f3e8;color:#43251d;white-space:nowrap;box-shadow:0 3px 10px #43251d26}
+#music span:after{content:'';position:absolute;bottom:-4px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+#music:hover span,#music[aria-pressed=true] span{background:#e9f056}
+#music svg{width:1.25em;height:1.25em}
+footer{justify-content:flex-end}
 #pause svg{width:17px;height:17px}
 #music[aria-pressed=true] path{animation:sound .72s ease-in-out infinite alternate;transform-origin:center}
 #music[aria-pressed=true] path:nth-child(even){animation-delay:-.48s}
@@ -47,12 +54,12 @@ h1{font-size:min(26vw,14svh);line-height:.89}
 em{display:block;width:max-content;margin:auto}
 p{font-size:17px;max-width:28ch;margin:4svh auto}
 header,footer{left:5%;right:5%}header{top:3svh}.brand{width:72px}
-figure{width:115vw;border-radius:48% 48% 0 0/42% 42% 0 0}
+figure{width:100vw;border-radius:48% 48% 0 0/42% 42% 0 0}
 footer{bottom:2svh}
 }
 @media(max-height:550px) and (orientation:landscape){.brand{width:58px}footer,header{font-size:14px}figure{width:98svh}}
 @media(prefers-reduced-motion:reduce){#music path{animation:none!important}}
-@media(max-width:620px) and (max-height:760px) and (orientation:portrait){main{padding:82px 0 75px}h1{font-size:min(25vw,12svh)}figure{width:min(115vw,58svh)}p{margin:3svh auto}}
+@media(max-width:620px) and (max-height:760px) and (orientation:portrait){main{padding:82px 0 75px}h1{font-size:min(25vw,12svh)}figure{width:min(100vw,58svh)}p{margin:3svh auto}}
 </style>
 <header><img class="brand" src="assets/logo.svg" alt="Pocoloko Studio"><button id="lang"></button></header>
 <main>
@@ -60,7 +67,7 @@ footer{bottom:2svh}
 <p id="copy">We're putting the finishing touches on our portfolio.</p>
 <figure>
 <img src="assets/room.webp" alt="" fetchpriority="high">
-<canvas id="artist" width="832" height="820"></canvas>
+<canvas id="artist" width="832" height="860"></canvas>
 <div id="screen">
 <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <rect width="480" height="360" fill="#f6edae"/>
@@ -78,10 +85,11 @@ footer{bottom:2svh}
 <path id="shine" d="M415 70q3 40 33 43-30 6-33 42-6-36-34-42 29-5 34-43 M104 266q3 30 26 34-23 5-26 31-6-26-27-31 22-4 27-34" fill="#fffbe5"/>
 <path id="cursor" d="M0 0V40L10 30 18 48 27 44 19 26 33 25Z" fill="white" stroke="#351e28" stroke-width="4"/>
 </svg></div>
+<button id="music" aria-pressed="false"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 10v4"/><path d="M7 5v14"/><path d="M12 2v20"/><path d="M17 6v12"/><path d="M22 10v4"/></svg> Lo-fi</span></button>
 </figure>
 </main>
 <footer>
-<button id="music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 10v4"/><path d="M7 5v14"/><path d="M12 2v20"/><path d="M17 6v12"/><path d="M22 10v4"/></svg> Lo-fi</button>
+
 <button id="pause"><svg viewBox="0 0 16 16" fill="currentColor"><path id="icon"/></svg><span></span></button>
 </footer>
 <audio loop preload="none" src="assets/lofi.mp3"></audio>
@@ -92,6 +100,7 @@ const t=(a,b)=>es?b:a
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let paused=motion.matches,timer=0,elapsed=0,then=0
 function labels(){
+ $('music').ariaLabel=t('Lo-fi tulip speaker','Parlante tulipán · Lo-fi')
  document.documentElement.lang=es?'es':'en'
  $('first').textContent=t('Working','En pleno')
  $('last').textContent=t('on it.','proceso.')
@@ -106,30 +115,67 @@ $('lang').onclick=()=>{es=!es;labels();const u=new URL(location.href);u.searchPa
 const audio=document.querySelector('audio')
 $('music').onclick=()=>audio.paused?audio.play().catch(()=>{}):audio.pause()
 audio.onplay=audio.onpause=()=>$('music').ariaPressed=String(!audio.paused)
-const frames=Array.from({length:7},(_,i)=>{const img=new Image();img.src='assets/typing'+i+'.webp';return img})
+const frames=Array.from({length:21},(_,i)=>{const img=new Image();img.src='assets/pose'+i+'.webp';return img})
 const ctx=$('artist').getContext('2d')
-const cat=$('cat'),face=$('face'),L=cat.getTotalLength(),F=face.getTotalLength()
+const cat=$('cat'),face=$('face')
 const colors=[['#ffacc4','#fffae9'],['#b4d6ff','#edff61'],['#fef0be','#ff8853']]
 const unit=n=>Math.min(1,Math.max(0,n))
+const ease=n=>n*n*(3-2*n)
+const paths=[cat]
+for(const d of face.getAttribute('d').split(/(?=M)/)){
+ const path=face.cloneNode()
+ path.removeAttribute('id')
+ path.setAttribute('d',d)
+ face.before(path)
+ paths.push(path)
+}
+face.remove()
+let pen={x:137,y:193},clock=0
+const moves=[]
+function travel(x,y,ms){
+ const origin=pen
+ moves.push({start:clock,end:clock+ms,point:f=>({x:origin.x+(x-origin.x)*ease(f),y:origin.y+(y-origin.y)*ease(f)})})
+ clock+=ms;pen={x,y}
+}
+for(const path of paths){
+ const length=path.getTotalLength(),start=path.getPointAtLength(0)
+ if(path!==cat)travel(start.x,start.y,100+.55*Math.hypot(start.x-pen.x,start.y-pen.y))
+ const duration=path===cat?2450:100+length*1.8
+ moves.push({path,length,start:clock,end:clock+duration,point:f=>path.getPointAtLength(f*length)})
+ clock+=duration
+ pen=path.getPointAtLength(length)
+}
+travel(23,232,590)
+travel(23,232,110)
+travel(221,161,420)
+const fillAt=clock
+travel(221,161,110)
+travel(405,278,530)
+travel(405,278,1430)
+travel(137,193,560)
 let previous=-1
 function draw(ms){
- const cycle=Math.floor(ms/7400),s=ms%7400
+ const cycle=Math.floor(ms/clock),s=ms%clock
  const [paper,fur]=colors[cycle%3]
- const outline=unit(s/2200),features=unit((s-2450)/1900)
  $('paper').setAttribute('fill',paper)
  $('paint').setAttribute('fill',fur)
  $('file').textContent='michi_0'+(cycle%3+1)+'.png'
- cat.style.strokeDasharray=outline*L+' '+(L+1)
- face.style.strokeDasharray=features*F+' '+(F+1)
- cat.style.fill=s>5160?fur:'none'
- $('shine').style.opacity=unit((s-5430)/260)
- let point=s<2450?cat.getPointAtLength(outline*L):face.getPointAtLength(features*F)
- const slide=(x,y,f)=>{point={x:point.x+(x-point.x)*f,y:point.y+(y-point.y)*f}}
- if(s>2200&&s<2450)slide(199,192,unit((s-2200)/250))
- if(s>4350){slide(23,232,unit((s-4350)/470));slide(221,161,unit((s-4850)/310));slide(405,278,unit((s-5200)/500))}
+ let point
+ for(const move of moves){
+   const f=unit((s-move.start)/(move.end-move.start))
+   if(move.path){
+     move.path.style.visibility=f===0?'hidden':'visible'
+     move.path.style.strokeDasharray=f*move.length+' '+(move.length+1)
+   }
+   if(s>=move.start&&s<move.end)point=move.point(f)
+ }
+ cat.style.fill=s>=fillAt?fur:'none'
+ $('shine').style.opacity=unit((s-fillAt-160)/260)
  $('cursor').setAttribute('transform','translate('+point.x+' '+point.y+')')
- const pose=Math.round(3+2.7*Math.sin(s*.0026)+.8*Math.sin(s*.016))
- const frame=s>5800?Math.round(4*unit(1-(s-5800)/1150)):Math.max(0,Math.min(6,pose))
+ // The rendered mouse pad uses seven columns and three depths.
+ const column=Math.round(unit((point.x-23)/399)*6)
+ const row=Math.round(unit((288-point.y)/208)*2)
+ const frame=row*7+column
  if(previous!==frame&&frames[frame].naturalWidth){ctx.drawImage(frames[frame],0,0);previous=frame}
 }
 function loop(now){
@@ -145,7 +191,8 @@ function sync(){
 $('pause').onclick=()=>{paused=!paused;sync()}
 motion.onchange=()=>{paused=motion.matches;sync()}
 document.onvisibilitychange=sync
-elapsed=paused?6200:3000
-draw(elapsed);sync()
+elapsed=paused?fillAt+800:fillAt+180
+draw(elapsed);labels()
+Promise.allSettled(frames.map(img=>img.decode())).then(()=>{draw(elapsed);sync()})
 </script>
 </html>
