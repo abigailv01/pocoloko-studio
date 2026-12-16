@@ -1,37 +1,150 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pocoloko Studio — Independent Creative Studio</title>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Working on it · Pocoloko Studio</title>
+<meta name="description" content="Pocoloko Studio is putting the finishing touches on a new portfolio.">
 <link rel="icon" href="assets/logo.svg">
-<link rel="stylesheet" href="type.css"><link rel="stylesheet" href="original.css"><link rel="stylesheet" href="site.css">
-<script type="module" src="site.js"></script></head>
-<body data-contact="info@pocolokostudio.com">
-<section id="inicio" data-state="ready">
-<header class="bar">
-<a href="#inicio"><img class="brand" src="assets/logo.svg" alt="Pocoloko Studio"></a>
-<nav id="links"><a href="#work" data-es="Proyectos">Work</a><a href="#services" data-es="Servicios">Services</a><a href="#logofolio">Logofolio</a><a href="#play" data-es="Taller">Playground</a><a href="#studio" data-es="Nosotros">About us</a></nav>
-<div class="right"><button id="language" aria-label="English / Español">EN / ES</button><a class="talk" href="#contact" data-es="Hablemos ↗">Let’s talk ↗</a><button id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button></div>
-</header>
-<div id="plate">
-<h1><span data-es="La curiosidad">Curiosity has</span><br><em data-es="tiene consecuencias.">consequences.</em></h1>
-<button id="press" aria-label="DO NOT PRESS"><img id="base" draggable="false" src="assets/2.webp" alt=""><img id="cap" draggable="false" src="assets/cap2.webp" alt=""></button>
-<div class="note"><span data-es="Lo decimos muy en serio.">We're very serious about this.</span>
-<svg viewBox="0 0 125 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><path d="M119 4C124 44 61 74 43 42C30 18 82 15 60 51Q46 69 5 59M23 49L4 59L19 72"/></svg></div>
-</div>
-<canvas id="paint" aria-hidden="true"></canvas>
-<div class="mess" role="status"><strong data-es="Ups. Lo manchamos todo.">Oops. We made a little mess.</strong><span data-es="¿Nos ayudas a limpiar? Pasa el dedo o el cursor.">Mind cleaning that up? Swipe or move your cursor.</span></div>
-<div class="tools">
-<button id="audio" aria-pressed="true"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10v4m5-8v12M12 2v20m5-15v10m5-8v6"/></svg><span data-es="Sonido">Sound</span><b>On</b></button>
-<a class="next" href="#work" data-es="Ver proyectos ↓">Explore work ↓</a>
-<button id="clear" data-es="Ver proyectos ↓">View work ↓</button>
-<div class="right"><button id="typeBtn">Aa <span data-es="Tipografías">Typefaces</span></button><label class="theme">◑<select id="theme" aria-label="Theme / Tema"><option value="system" data-es="Sistema">System</option><option value="light" data-es="Crema">Cream</option><option value="dark">Cassis</option></select></label></div>
-</div></section>
-<div id="root"></div><dialog id="typeDialog"></dialog>
-<template id="about"><section id="studio">
-<p data-es="Quiénes somos">About us</p>
-<h2 data-es="Dos personas. Un estudio.">Two people. One studio.</h2>
-<div class="duo">
-<article><h3 data-es="Diseño gráfico multidisciplinario">Multidisciplinary graphic designer</h3><p data-es="Dirijo la parte visual del estudio. Trabajo con identidades, tipografía y dirección creativa para darle a cada idea una voz propia.">I lead the visual side of the studio. I use identity design, typography and creative direction to give each idea a voice of its own.</p><strong>Upwork Top Rated</strong></article>
-<article><h3 data-es="Edición y creación de contenido">Editor &amp; copy creator</h3><p data-es="Escribo, edito y uso IA para explorar distintas versiones de una historia. También me encargo de marketing y ventas, desde la primera conversación hasta la campaña.">I write, edit and use AI to explore different ways of telling a story. I also handle marketing and sales, from the first conversation to the campaign.</p></article>
-</div><a class="talk" href="#contact" data-es="Cuéntanos tu idea ↗">Tell us your idea ↗</a>
-</section></template>
-</body></html>
+<style>
+@font-face{font-family:Display;src:url(assets/instrumentserif.ttf)}
+@font-face{font-family:Display;font-style:italic;src:url(assets/instrumentserif-italic.ttf)}
+@font-face{font-family:Studio;src:url(assets/dmsans.ttf)}
+@font-face{font-family:Note;src:url(assets/hand.ttf)}
+*{box-sizing:border-box}
+body{--ink:#43251d;--paper:#f9f3e8;--accent:#f7502c;margin:0;color:var(--ink);background:var(--paper);font:500 16px Studio,sans-serif}
+@media(prefers-color-scheme:dark){body{--paper:#351e28;--ink:#f9f3e8;--accent:#e9f056}.brand{background:#f9f3e8;border-radius:45%;padding:5px}}
+header,footer{display:flex;align-items:center;justify-content:space-between;position:absolute;left:3.6vw;right:3.6vw;top:4svh;z-index:2;pointer-events:none}
+header>*,footer>*{pointer-events:auto}
+.brand{width:clamp(80px,7vw,126px);transform:rotate(-6deg)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:none;color:inherit;font:inherit;cursor:pointer;background:none;padding:8px;min-height:44px}
+button:hover{text-decoration:underline;text-underline-offset:5px}
+button:focus-visible{outline:2px dashed;outline-offset:3px}
+footer{top:auto;bottom:3.5svh}
+main{min-height:100svh;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;text-align:center;overflow:hidden;padding-top:2svh}
+h1{font:400 min(13.6vw,19svh)/1 Display,serif;letter-spacing:-.056em;margin:0}
+em{margin-left:.07em;white-space:nowrap;position:relative;display:inline-block}
+em svg{position:absolute;width:107%;left:0;bottom:-.092em;color:var(--accent);height:.18em;overflow:visible}
+p{margin:3.4svh 0 4.5svh;font-size:clamp(16px,1.42vw,28px);letter-spacing:-.03em}
+figure{width:min(66vw,104svh);aspect-ratio:1.6;position:relative;margin:0;border-radius:35% 35% 0 0/45% 45% 0 0;overflow:hidden;background:#edae8d}
+figure img{display:block;width:100%}
+#artist{position:absolute;left:13%;top:10%;width:52%;height:82%}
+#screen{position:absolute;left:50.05%;top:25.3%;width:34.45%;height:41.35%;border-radius:2%;overflow:hidden;display:block}
+#screen svg{display:block;width:100%;height:100%}
+#screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#351e2810 0 1px,transparent 1px 3px);box-shadow:inset 0 0 12px #351e2847;pointer-events:none}
+#music svg{width:24px;height:26px}
+#pause svg{width:17px;height:17px}
+#music[aria-pressed=true] path{animation:sound .72s ease-in-out infinite alternate;transform-origin:center}
+#music[aria-pressed=true] path:nth-child(even){animation-delay:-.48s}
+@keyframes sound{to{transform:scaleY(.35)}}
+@media(max-aspect-ratio:6/5){
+main{justify-content:center;padding:90px 0 85px}
+h1{font-size:min(17vw,13svh)}
+figure{width:min(94vw,86svh);border-radius:32% 32% 5% 5%/44% 44% 7% 7%}
+p{margin:3.4vh auto 5vh;max-width:85vw;text-wrap:balance}
+}
+@media(max-width:620px) and (orientation:portrait){
+h1{font-size:min(26vw,14svh);line-height:.89}
+em{display:block;width:max-content;margin:auto}
+p{font-size:17px;max-width:28ch;margin:4svh auto}
+header,footer{left:5%;right:5%}header{top:3svh}.brand{width:72px}
+figure{width:115vw;border-radius:48% 48% 0 0/42% 42% 0 0}
+footer{bottom:2svh}
+}
+@media(max-height:550px) and (orientation:landscape){.brand{width:58px}footer,header{font-size:14px}figure{width:98svh}}
+@media(prefers-reduced-motion:reduce){#music path{animation:none!important}}
+</style>
+<header><img class="brand" src="assets/logo.svg" alt="Pocoloko Studio"><button id="lang"></button></header>
+<main>
+<h1><span id="first">Working</span> <em><span id="last">on it.</span><svg viewBox="0 0 300 32" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M4 22Q95 1 283 7Q302 8 279 11Q181 14 75 29" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+<p id="copy">We're putting the finishing touches on our portfolio.</p>
+<figure>
+<img src="assets/room.webp" alt="" fetchpriority="high">
+<canvas id="artist" width="832" height="820"></canvas>
+<div id="screen">
+<svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect width="480" height="360" fill="#f6edae"/>
+<path fill="#3b266d" d="M0 0H480V38H0Z"/>
+<text id="file" x="20" y="26" font-family="monospace" font-size="21" fill="white">michi_01.png</text>
+<path d="M432 24h14m10-11 11 11m0-11-11 11" stroke="white" stroke-width="3"/>
+<rect id="paper" y="38" width="480" height="322" fill="#ffacc4"/>
+<path fill="#eee6dc" d="M0 38h47v322H0Z"/>
+<path d="M12 71l17-17 6 6-17 17-9 3Z M10 100h26v23H10Z M12 158l12-13 11 13-11 13Z" stroke="#372231" stroke-width="4" fill="none"/>
+<g stroke="#341e2b" stroke-width="3"><circle id="paint" cx="23" cy="232" r="13"/><circle cx="23" cy="275" r="13" fill="#ff6339"/><circle cx="23" cy="318" r="13" fill="#351e28"/></g>
+<g fill="none" stroke="#351e28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path id="cat" d="M137 193 Q116 138 131 80 Q137 62 207 130 Q256 119 303 133 Q367 68 375 85 Q393 151 368 196 C426 342 82 342 137 193Z"/>
+<path id="face" d="M199 192v22 M299 192v22 M237 224l12 9 12-9Z M249 233q-11 33-35 12 M249 233q9 34 35 12 M162 224l-80-16 M162 244l-73 17 M344 225l78-18 M345 244l77 14"/>
+</g>
+<path id="shine" d="M415 70q3 40 33 43-30 6-33 42-6-36-34-42 29-5 34-43 M104 266q3 30 26 34-23 5-26 31-6-26-27-31 22-4 27-34" fill="#fffbe5"/>
+<path id="cursor" d="M0 0V40L10 30 18 48 27 44 19 26 33 25Z" fill="white" stroke="#351e28" stroke-width="4"/>
+</svg></div>
+</figure>
+</main>
+<footer>
+<button id="music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M2 10v4"/><path d="M7 5v14"/><path d="M12 2v20"/><path d="M17 6v12"/><path d="M22 10v4"/></svg> Lo-fi</button>
+<button id="pause"><svg viewBox="0 0 16 16" fill="currentColor"><path id="icon"/></svg><span></span></button>
+</footer>
+<audio loop preload="none" src="assets/lofi.mp3"></audio>
+<script>
+const $=id=>document.getElementById(id)
+let es=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('es')
+const t=(a,b)=>es?b:a
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+let paused=motion.matches,timer=0,elapsed=0,then=0
+function labels(){
+ document.documentElement.lang=es?'es':'en'
+ $('first').textContent=t('Working','En pleno')
+ $('last').textContent=t('on it.','proceso.')
+ $('copy').textContent=t('We’re putting the finishing touches on our portfolio.','Estamos dando los últimos retoques al portafolio.')
+ $('lang').innerHTML=es?'EN / <u>ES</u>':'<u>EN</u> / ES'
+ $('lang').ariaLabel=t('Cambiar a español','Switch to English')
+ $('pause').lastElementChild.textContent=paused?t('Play','Animar'):t('Pause','Pausa')
+ $('icon').setAttribute('d',paused?'M3 1L15 8 3 15Z':'M2 1h4v14H2ZM10 1h4v14h-4Z')
+ document.querySelector('figure img').alt=t('A designer in headphones drawing a cat on a vintage computer.','Una diseñadora con audífonos dibuja un gato en una computadora retro.')
+}
+$('lang').onclick=()=>{es=!es;labels();const u=new URL(location.href);u.searchParams.set('lang',es?'es':'en');history.replaceState(null,'',u)}
+const audio=document.querySelector('audio')
+$('music').onclick=()=>audio.paused?audio.play().catch(()=>{}):audio.pause()
+audio.onplay=audio.onpause=()=>$('music').ariaPressed=String(!audio.paused)
+const frames=Array.from({length:7},(_,i)=>{const img=new Image();img.src='assets/typing'+i+'.webp';return img})
+const ctx=$('artist').getContext('2d')
+const cat=$('cat'),face=$('face'),L=cat.getTotalLength(),F=face.getTotalLength()
+const colors=[['#ffacc4','#fffae9'],['#b4d6ff','#edff61'],['#fef0be','#ff8853']]
+const unit=n=>Math.min(1,Math.max(0,n))
+let previous=-1
+function draw(ms){
+ const cycle=Math.floor(ms/7400),s=ms%7400
+ const [paper,fur]=colors[cycle%3]
+ const outline=unit(s/2200),features=unit((s-2450)/1900)
+ $('paper').setAttribute('fill',paper)
+ $('paint').setAttribute('fill',fur)
+ $('file').textContent='michi_0'+(cycle%3+1)+'.png'
+ cat.style.strokeDasharray=outline*L+' '+(L+1)
+ face.style.strokeDasharray=features*F+' '+(F+1)
+ cat.style.fill=s>5160?fur:'none'
+ $('shine').style.opacity=unit((s-5430)/260)
+ let point=s<2450?cat.getPointAtLength(outline*L):face.getPointAtLength(features*F)
+ const slide=(x,y,f)=>{point={x:point.x+(x-point.x)*f,y:point.y+(y-point.y)*f}}
+ if(s>2200&&s<2450)slide(199,192,unit((s-2200)/250))
+ if(s>4350){slide(23,232,unit((s-4350)/470));slide(221,161,unit((s-4850)/310));slide(405,278,unit((s-5200)/500))}
+ $('cursor').setAttribute('transform','translate('+point.x+' '+point.y+')')
+ const pose=Math.round(3+2.7*Math.sin(s*.0026)+.8*Math.sin(s*.016))
+ const frame=s>5800?Math.round(4*unit(1-(s-5800)/1150)):Math.max(0,Math.min(6,pose))
+ if(previous!==frame&&frames[frame].naturalWidth){ctx.drawImage(frames[frame],0,0);previous=frame}
+}
+function loop(now){
+ if(paused||document.hidden)return
+ if(now-then>40){elapsed+=Math.min(75,now-then);then=now;draw(elapsed)}
+ timer=requestAnimationFrame(loop)
+}
+function sync(){
+ cancelAnimationFrame(timer);then=performance.now()
+ if(!paused&&!document.hidden)timer=requestAnimationFrame(loop)
+ labels()
+}
+$('pause').onclick=()=>{paused=!paused;sync()}
+motion.onchange=()=>{paused=motion.matches;sync()}
+document.onvisibilitychange=sync
+elapsed=paused?6200:3000
+draw(elapsed);sync()
+</script>
+</html>
